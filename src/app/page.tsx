@@ -1,40 +1,56 @@
-import { Playwrite_AU_NSW } from "next/font/google";
-
-const playWrite = Playwrite_AU_NSW(
-  {
-    weight: "400",   
-    variable: "--font-playwrite",
-  }
-)
-
+import Word from "@/components/word";
+import Gospel from "@/components/gospel";
 
 export default function Home() {
+
+  const reflection = `
+Pada Injil Yohanes pasal 8 ayat 1 sampai 11 diceritakan ahli-ahli Taurat dan orang-orang Farisi membawa seorang perempuan yang tertangkap berbuat zinah. Mereka mencobai Yesus dengan mengatakan, "Rabi, perempuan ini tertangkap basah ketika ia sedang berbuat zinah. Musa dalam hukum Taurat memerintahkan kita untuk melempari perempuan-perempuan yang demikian. Apakah pendapat-Mu tentang hal itu?"
+
+Mereka ingin menjebak Yesus untuk memperoleh sesuatu yang bisa menyalahkan-Nya. Namun Yesus menjawab, "Barangsiapa di antara kamu tidak berdosa, hendaklah ia yang pertama melemparkan batu kepada perempuan itu." Mendengar hal itu, satu per satu mereka pergi.
+
+Lalu Yesus mendatangi perempuan tersebut dan berkata, "Akupun tidak menghukum engkau. Pergilah, dan jangan berbuat dosa lagi mulai dari sekarang." Firman ini menyatakan betapa besar kasih Yesus kepada seorang perempuan yang sebenarnya layak dihukum pada zaman itu.
+
+Yesus mengampuni, bukan menghukum. Pernyataan-Nya mengingatkan kita bahwa manusia cenderung menghakimi sesama daripada diri sendiri. Kita terlalu fokus pada dosa orang lain, seakan-akan kita tidak berdosa.
+
+Dalam kehidupan sehari-hari, kita sering melihat kasus seperti maling yang dibakar warga atau perempuan selingkuh yang dicaci maki. Banyak dari kita merasa mereka pantas dihukum, padahal tidak ada manusia yang benar atau suci selain Yesus.
+
+Kita semua sebenarnya layak dihukum, sebaik apa pun kita. Karena itu, jika seseorang melakukan kesalahan, hakimilah secara adil dan bukan dengan kekerasan. Yesus sudah lebih dahulu mengasihi kita—bukankah kita juga harus menunjukkan kasih itu kepada sesama?
+`.trim();
+
   return (
     <div className="font-sans">
-      <main className="flex flex-col gap-[32px] items-center m-10 mt-[130px]">
+      <main className="flex flex-col items-center gap-16 px-6 mt-32">
 
 
-        <div className="w-full max-w-3xl h-[300px]">
-          <blockquote className={`${playWrite.className} w-full px-4 py-3 text-justify border-l-4 border-gray-400 
-          text-2xl`}>
-            <p className="mb-3">Mark 16:15</p>
-            <p className="leading-12">And He said unto them, Go ye into all the world, and preach the gospel to every creature.</p>
-          </blockquote>
-        </div>
+        {/* INTRO — Full Viewport */}
+        <section className="flex flex-col items-center h-screen translate-y-40">
+          <div className="flex flex-col w-full max-w-3xl space-y-10">
 
-        <div className="text-lg tracking-wide w-svh text-justify leading-9">
-          <p>Halo, saya Aldo. Mahasiswa Institut Teknologi Sepuluh Nopember jurusan Rekayasa Perangkat Lunak. Jadi, ini sebenarnya website
-            simple saya buat sharing mengenai firman yang saya baca dari saat teduh saya. Seperti dari ayat di atas, pesan Yesus kepada murid-Nya itu
-            yaitu untuk memberitakan firman Tuhan ke seluruh dunia. Baru-baru ini saya kepikiran untuk mungkin saya bisa memberitakan firman lewat 
-            dari ilmu yang saya pelajari di jurusan saya, lalu jadi nya pakai website. Semoga dari firman lewat web ini bisa memberikan 
-            hikmat kebijaksaan kepadamu.
-          </p>
-        </div>
+            <Word
+              verse="Mark 16:15"
+              text="And He said unto them, Go ye into all the world, and preach the gospel to every creature."
+            />
 
+            <p className="text-2xl tracking-wide text-justify leading-relaxed">
+              Halo, saya Aldo. Website ini berisi beberapa catatan dari renungan firman harian saya.
+            </p>
 
-        <div>
-          <h1>Condemnation</h1>
-        </div>
+          </div>
+        </section>
+
+        {/* SECTION RENUNGAN */}
+        <section className="w-full max-w-3xl space-y-6 p-10">
+          <Gospel 
+          title="Menghakimi" 
+          verse="Yohanes 8:1-11" 
+          word={
+            {verse:"Yohanes 8:7", 
+              text:'Dan ketika mereka terus-menerus bertanya kepada-Nya, Ia pun bangkit berdiri lalu berkata kepada mereka: "Barangsiapa di antara kamu tidak berdosa, hendaklah ia yang pertama melemparkan batu kepada perempuan itu.'
+            }
+          }
+          reflection={reflection}/> 
+        </section>
+
       </main>
     </div>
   );
