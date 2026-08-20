@@ -1,7 +1,34 @@
 import Word from "@/components/word";
 import Gospel from "@/components/gospel";
+import { createClient } from "contentful";
 
-export default function Home() {
+export async function getContent() {
+
+    const spaceId = process.env.SPACE_ID as string;
+    const accessToken = process.env.ACCESS_TOKEN as string;
+
+    try {
+        const client = createClient({
+            space: spaceId,
+            accessToken: accessToken,
+        });
+
+        const res = await client.getEntries({ content_type: "renungan" });
+
+        return {
+            props: {
+                renungan: res.items
+            }
+        }
+    } catch (error) {
+        console.error(error);
+        return;
+    }
+}
+
+export default async function Home() {
+
+  const renungan = await getContent();
 
   const judgeReflection = `
 Pada Injil Yohanes pasal 8 ayat 1 sampai 11 diceritakan ahli-ahli Taurat dan orang-orang Farisi membawa seorang perempuan yang tertangkap berbuat zinah. Mereka mencobai Yesus dengan mengatakan, "Rabi, perempuan ini tertangkap basah ketika ia sedang berbuat zinah. Musa dalam hukum Taurat memerintahkan kita untuk melempari perempuan-perempuan yang demikian. Apakah pendapat-Mu tentang hal itu?"
@@ -32,12 +59,12 @@ Berdoalah dan mintalah hikmat dan kebijaksanaan dari pada Tuhan agar kita lebih 
           <div className="flex flex-col w-full max-w-3xl space-y-10">
 
             <Word
-              verse="Mark 16:15"
-              text="And He said unto them, Go ye into all the world, and preach the gospel to every creature."
+              verse="Markus 16:15"
+              text="Lalu Ia berkata kepada mereka: 'Pergilah ke seluruh dunia, beritakanlah Injil kepada segala makhluk.'"
             />
 
             <p className="text-2xl tracking-wide text-justify leading-relaxed">
-              Halo, saya Aldo. Website ini berisi beberapa catatan dari renungan firman harian saya.
+              Ini adalah 
             </p>
 
           </div>
