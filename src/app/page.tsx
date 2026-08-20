@@ -1,20 +1,11 @@
 import Word from "@/components/word";
-import Gospel from "@/components/gospel";
-import { createClient } from "contentful";
 import { RenunganCard } from "@/components/renungan-card";
+import contentfulClient from "@/utils/contentful-client"
 
 export async function getContent() {
 
-    const spaceId = process.env.SPACE_ID as string;
-    const accessToken = process.env.ACCESS_TOKEN as string;
-
     try {
-        const client = createClient({
-            space: spaceId,
-            accessToken: accessToken,
-        });
-
-        const res = await client.getEntries({ content_type: "renungan" });
+        const res = await contentfulClient.getEntries({ content_type: "renungan" });
 
         return {
             props: {
@@ -30,7 +21,6 @@ export async function getContent() {
 export default async function Home() {
 
   const renungan = await getContent();
-  console.log(renungan);
 
   return (
     <div className="font-sans">
@@ -62,6 +52,7 @@ export default async function Home() {
               key={item.sys.id}
               Judul={item.fields.judul}
               Ayat={item.fields.ayat}
+              Slug={item.fields.slug}
             />
           ))}
         </div>
