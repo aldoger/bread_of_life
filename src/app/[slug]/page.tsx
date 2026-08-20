@@ -1,14 +1,6 @@
 import Gospel from "@/components/gospel";
 import contentfulClient from "@/utils/contentful-client";
-import type { Document } from "@contentful/rich-text-types";
-
-interface RenunganFields {
-  judul: string;
-  slug: string;
-  ayat: string;
-  firman: Document;
-  pesan: Document;
-}
+import type { RenunganFields } from "@/types/renungan";
 
 async function getContentDetail(slug: string) {
   try {

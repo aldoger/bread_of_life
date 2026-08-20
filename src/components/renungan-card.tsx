@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-export type RenunganCardProps = {
+interface RenunganCardProps {
   Judul: string;
   Ayat: string;
   Slug: string;

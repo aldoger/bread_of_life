@@ -5,7 +5,7 @@ const playWrite = Playwrite_AU_NSW({
   variable: "--font-playwrite",
 });
 
-export interface WordProps {
+interface WordProps {
   verse: string;
   text: string;
 }

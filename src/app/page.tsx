@@ -1,6 +1,7 @@
 import Word from "@/components/word";
 import { RenunganCard } from "@/components/renungan-card";
-import contentfulClient from "@/utils/contentful-client"
+import contentfulClient from "@/utils/contentful-client";
+import type { RenunganFields } from "@/types/renungan";
 
 export async function getContent() {
 
@@ -47,12 +48,12 @@ export default async function Home() {
         {/* SECTION RENUNGAN */}
         <section className="w-full max-w-5xl space-y-6 p-10">
         <div className="grid grid-cols-2 gap-6">
-          {renungan?.props?.renungan?.map((item: any) => (
+          {renungan?.props?.renungan?.map((item) => (
             <RenunganCard
               key={item.sys.id}
-              Judul={item.fields.judul}
-              Ayat={item.fields.ayat}
-              Slug={item.fields.slug}
+              Judul={item.fields.judul as string}
+              Ayat={item.fields.ayat as string}
+              Slug={item.fields.slug as string}
             />
           ))}
         </div>
