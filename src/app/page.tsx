@@ -1,12 +1,12 @@
 import Word from "@/components/word";
 import { RenunganCard } from "@/components/renungan-card";
 import contentfulClient from "@/utils/contentful-client";
-import type { RenunganFields } from "@/types/renungan";
+import type { RenunganSkeleton } from "@/types/renungan";
 
-export async function getContent() {
+async function getContent() {
 
     try {
-        const res = await contentfulClient.getEntries({ content_type: "renungan" });
+        const res = await contentfulClient.getEntries<RenunganSkeleton>({ content_type: "renungan" });
 
         return {
             props: {
@@ -51,9 +51,9 @@ export default async function Home() {
           {renungan?.props?.renungan?.map((item) => (
             <RenunganCard
               key={item.sys.id}
-              Judul={item.fields.judul as string}
-              Ayat={item.fields.ayat as string}
-              Slug={item.fields.slug as string}
+              Judul={item.fields.judul}
+              Ayat={item.fields.ayat}
+              Slug={item.fields.slug}
             />
           ))}
         </div>

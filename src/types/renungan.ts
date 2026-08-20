@@ -1,11 +1,14 @@
-import type { Document } from "@contentful/rich-text-types";
+import type { EntryFieldTypes, EntrySkeletonType } from "contentful";
 
-interface RenunganFields {
-  judul: string;
-  slug: string;
-  ayat: string;
-  firman: Document;
-  pesan: Document;
-}
+type RenunganSkeleton = EntrySkeletonType<
+  {
+    judul: EntryFieldTypes.Symbol;
+    slug: EntryFieldTypes.Symbol;
+    ayat: EntryFieldTypes.Symbol;
+    firman: EntryFieldTypes.RichText;
+    pesan: EntryFieldTypes.RichText;
+  },
+  "renungan"
+>;
 
-export { type RenunganFields }
+export { type RenunganSkeleton };

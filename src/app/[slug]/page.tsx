@@ -1,6 +1,6 @@
 import Gospel from "@/components/gospel";
 import contentfulClient from "@/utils/contentful-client";
-import type { RenunganFields } from "@/types/renungan";
+import { Document } from "@contentful/rich-text-types";
 
 async function getContentDetail(slug: string) {
   try {
@@ -30,17 +30,15 @@ export default async function Page({
     return <div>Renungan tidak ditemukan</div>;
   }
 
-  const fields = content.fields as unknown as RenunganFields;
-
   return (
     <div className="font-sans">
       <main className="flex flex-col items-center gap-16 px-6 mt-32">
         <section className="w-full max-w-3xl space-y-6 p-10">
-          <Gospel
-            title={fields.judul}
-            verse={fields.ayat}
-            firman={fields.firman}
-            pesan={fields.pesan}
+           <Gospel
+            title={content.fields.judul as string}
+            verse={content.fields.ayat as string}
+            firman={content.fields.firman as Document}
+            pesan={content.fields.pesan as Document}
           />
         </section>
       </main>
